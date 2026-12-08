@@ -7,7 +7,7 @@
     email: 'priyanka11.work@gmail.com',
     emailJsServiceId: 'service_itccwtk',
     emailJsTemplateId: 'template_i7ag31p',
-    emailJsPublicKey: 'gWQW5ivavcJFu59aa'
+    emailJsPublicKey: 'G51PYCn0qrorlvwVj'
   };
 
   var d = document, root = d.documentElement;
