@@ -167,7 +167,14 @@
             reply_to: data.get('email'),
             email: data.get('email'),
             subject: 'Project enquiry from ' + data.get('name'),
-            message: data.get('message'),
+            message: [
+              'Name: ' + data.get('name'),
+              'Email: ' + data.get('email'),
+              'Budget: ' + budget,
+              '',
+              'Message:',
+              data.get('message')
+            ].join('\n'),
             budget: budget
           }
         })

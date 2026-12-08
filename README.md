@@ -72,7 +72,7 @@ To mark the contact form as a goal, mark `form_submit` as a **Key event** (Admin
 If you use tools other than GA4 + Clarity, edit the "What is measured / Who processes it" text in `privacy.html` to match.
 
 ## 2. Other things to set before you go live
-1. **Contact form** – the EmailJS Service ID, Template ID and Public Key are configured at the top of `assets/js/main.js`. The EmailJS template should send to `priyanka11.work@gmail.com` and use the `from_name`, `reply_to`, `message` and `budget` template parameters. Update those values if you change the EmailJS account or template.
+1. **Contact form** – the EmailJS Service ID, Template ID and Public Key are configured at the top of `assets/js/main.js`. The EmailJS template should send to `priyanka11.work@gmail.com`, include `{{message}}` in its body (it contains the sender's name, email, budget and message), and use `{{reply_to}}` as the Reply-To address. Update those values if you change the EmailJS account or template.
 2. **Your domain** – replace `https://example.com` in `sitemap.xml` and `robots.txt` with your real domain.
 3. **Portrait** – on `about.html`, replace the contents of `<figure class="portrait">…</figure>` with `<img src="assets/portrait.jpg" alt="Priyanka Kumari">` (add your photo at `assets/portrait.jpg`, roughly 1120 × 1360 px).
 4. **Résumé** – `assets/Priyanka-Kumari-Resume.pdf` is your uploaded PDF and is linked from the About page and footer. It contains your phone number; swap in a version without it if you prefer.
