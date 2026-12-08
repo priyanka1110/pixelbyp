@@ -5,8 +5,8 @@
   /* EmailJS public configuration; messages are sent to the configured portfolio inbox. */
   var CONFIG = {
     email: 'priyanka11.work@gmail.com',
-    emailJsServiceId: 'service_oz90i41',
-    emailJsTemplateId: 'template_4bd1p9s',
+    emailJsServiceId: 'service_itccwtk',
+    emailJsTemplateId: 'template_i7ag31p',
     emailJsPublicKey: 'gWQW5ivavcJFu59aa'
   };
 
@@ -173,7 +173,12 @@
         })
       })
         .then(function (response) {
-          if (!response.ok) throw new Error('EmailJS returned status ' + response.status);
+        if (!response.ok) {
+          return response.text().then(function (detail) {
+            detail = detail.trim().slice(0, 240);
+            throw new Error('EmailJS returned status ' + response.status + (detail ? ': ' + detail : ''));
+          });
+        }
           showSent();
         })
         .catch(function (error) {
@@ -181,7 +186,7 @@
           track('form_error', { field: 'send' });
           btn.disabled = false; if (label) label.textContent = 'Send message';
           var s = $('#form-error');
-          if (s) s.textContent = 'The message could not be sent. Try again, or email ' + CONFIG.email + ' directly.';
+        if (s) s.textContent = 'The message could not be sent (' + error.message + '). Try again, or email ' + CONFIG.email + ' directly.';
         });
     });
   }
